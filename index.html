@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروژه حرفه‌ای من</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Loader -->
+    <div id="loader">در حال بارگذاری...</div>
+
+    <nav class="navbar">
+        <div class="logo">GapGPT Pro</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">خانه</a></li>
+            <li><a href="#features">ویژگی‌ها</a></li>
+            <li><a href="#portfolio">نمونه کار</a></li>
+            <li><a href="#contact">تماس</a></li>
+        </ul>
+        <button id="darkModeToggle">🌙</button>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>به دنیای مدرن خوش آمدید</h1>
+            <p>ما بهترین راهکارهای وب را برای شما می‌سازیم.</p>
+            <button class="btn">شروع کنید</button>
+        </div>
+    </header>
+
+    <section id="features" class="features"
+        <div class="feature-card">
+            <h3>طراحی ریسپانسیو</h3>
+            <p>سایت شما در موبایل و تبلت عالی دیده می‌شود.</p>
+        </div>
+        <div class="feature-card">
+            <h3>سرعت بالا</h3>
+            <p>بهینه‌سازی شده برای بهترین تجربه کاربری.</p>
+        </div>
+        <div class="feature-card">
+            <h3>حالت تاریک</h3>
+            <p>سازگار با چشمان شما در شب.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>تماس با ما</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="نام شما" required>
+            <input type="email" id="email" placeholder="ایمیل شما" required>
+            <textarea id="message" placeholder="پیام شما" required></textarea>
+            <button type="submit" class="btn">ارسال پیام</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; ۲۰۲۶ تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script src="script.js">
+
+// 2. Dark Mode with LocalStorage
+const darkToggle = document.getElementById("darkModeToggle");
+if (localStorage.getItem("darkMode") === "enabled") {
+    document.body.classList.add("dark");
+}
+
+darkToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("darkMode", "enabled");
+    } else {
+        localStorage.setItem("darkMode", "disabled");
+    }
+});
+
+// 3. Scroll Progress Bar
+window.addEventListener("scroll", () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (scrollTop / height) * 100;
+    document.getElementById("progress-bar").style.width = scrolled + "%";
+});
+
+// 4. Active Link on Scroll
+const sections = document.querySelectorAll("section, header");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+
+// 5. Form Validation
+const form = document.getElementById("contactForm");
+form.addEventListener("submit", (e) => {
+    const name = document.getElementById("name").value;
+    if (name.length < 3) {
+        e.preventDefault();
+        alert("نام باید حداقل ۳ حرف باشد.");
+    }
+});
+
+    </script>
+</body>
+</html>
